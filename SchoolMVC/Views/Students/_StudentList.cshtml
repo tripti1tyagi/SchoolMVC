@@ -1,0 +1,9 @@
+﻿
+@model List<SchoolMVC.Models.Students>
+
+@foreach (var student in Model)
+{
+    <div>
+        <strong>@student.StudentId</strong>: @student.Name
+    </div>
+}

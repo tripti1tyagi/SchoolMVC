@@ -1,0 +1,38 @@
+﻿
+@model List<SchoolMVC.Models.Students>
+
+@{
+    ViewBag.Title = "Students";
+}
+
+<h2>Students List</h2>
+
+<div id="studentContainer">
+    @Html.Partial("_StudentList", Model)
+</div>
+<br />
+<button id="loadMoreBtn">Load More</button>
+
+@section scripts {
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script>
+        var skip = @Model.Count; // Already fetched count (20 initially)
+
+        $("#loadMoreBtn").click(function () {
+            $.ajax({
+                url: '@Url.Action("LoadMore", "Students")',
+                data: { skip: skip },
+                type: 'GET',
+                success: function (data) {
+                    if (data.trim() === "") {
+                        // Agar aur students nahi hain
+                        $("#loadMoreBtn").hide();
+                    } else {
+                        $("#studentContainer").append(data); // append next 20
+                        skip += 20;
+                    }
+                }
+            });
+        });
+    </script>
+}
